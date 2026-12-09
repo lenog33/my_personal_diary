@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-const EntryForm = ({ onAddEntry }) => {
+const EntryForm = ({ onAddEntry, entries }) => {
   const [title, setTitle] = useState("");
   const [date, setDate] = useState("");
   const [imageUrl, setImageUrl] = useState("");
@@ -13,6 +13,16 @@ const EntryForm = ({ onAddEntry }) => {
       setError("Bitte alle Felder ausfuellen!");
       return;
     }
+
+    const alreadyExists = entries.some((entry) => entry.date === date);
+
+    if (alreadyExists) {
+      setError(
+        "Für diesen Tag gibt es schon einen Eintrag. Komm morgen wieder!",
+      );
+      return;
+    }
+
     setError("");
 
     const newEntry = {
