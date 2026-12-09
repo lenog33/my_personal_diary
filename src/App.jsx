@@ -35,7 +35,11 @@ const App = () => {
       <Header onAddClick={handleOpenModal} />
       <p className="p-6">Anzahl Einträge: {entries.length}</p>
       {isAddModalOpen && (
-        <AddEntryModal onClose={handleCloseModal} onAddEntry={handleAddEntry} />
+        <AddEntryModal
+          onClose={handleCloseModal}
+          onAddEntry={handleAddEntry}
+          entries={entries}
+        />
       )}
     </div>
   );
