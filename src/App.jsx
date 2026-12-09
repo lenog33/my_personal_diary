@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import Header from "./components/Header";
 import AddEntryModal from "./components/AddEntryModal";
+import EntryList from "./components/EntryList";
 
 const STORAGE_KEY = "diaryEntries";
 
@@ -33,7 +34,7 @@ const App = () => {
   return (
     <div className="min-h-screen bg-slate-100">
       <Header onAddClick={handleOpenModal} />
-      <p className="p-6">Anzahl Einträge: {entries.length}</p>
+      <EntryList entries={entries} />
       {isAddModalOpen && (
         <AddEntryModal
           onClose={handleCloseModal}
