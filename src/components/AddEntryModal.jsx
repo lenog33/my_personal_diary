@@ -1,3 +1,5 @@
+import EntryForm from "./EntryForm";
+
 const AddEntryModal = ({ onClose }) => {
   return (
     // 1. Der dunkle Hintergrund über dem ganzen Bildschirm
@@ -6,14 +8,12 @@ const AddEntryModal = ({ onClose }) => {
       <div className="w-full max-w-md rounded-xl bg-white p-6 shadow-xl">
         <h2 className="mb-4 text-xl font-bold">Neuer Eintrag</h2>
 
-        <p className="mb-4 text-slate-600">
-          Hier kommt später das Formular hin.
-        </p>
+        <EntryForm />
 
         {/* 3. Schließen-Button */}
         <button
           onClick={onClose}
-          className="rounded-lg bg-slate-200 px-4 py-2 hover:bg-slate-300"
+          className="rounded-lg bg-slate-200 px-4 py-2 hover:bg-slate-300 mt-3"
         >
           Schließen
         </button>
