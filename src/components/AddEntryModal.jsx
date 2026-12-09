@@ -1,6 +1,6 @@
 import EntryForm from "./EntryForm";
 
-const AddEntryModal = ({ onClose }) => {
+const AddEntryModal = ({ onClose, onAddEntry }) => {
   return (
     // 1. Der dunkle Hintergrund über dem ganzen Bildschirm
     <div className="fixed inset-0 flex items-center justify-center bg-black/50">
@@ -8,7 +8,7 @@ const AddEntryModal = ({ onClose }) => {
       <div className="w-full max-w-md rounded-xl bg-white p-6 shadow-xl">
         <h2 className="mb-4 text-xl font-bold">Neuer Eintrag</h2>
 
-        <EntryForm />
+        <EntryForm onAddEntry={onAddEntry} />
 
         {/* 3. Schließen-Button */}
         <button

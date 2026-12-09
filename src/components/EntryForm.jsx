@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-const EntryForm = () => {
+const EntryForm = ({ onAddEntry }) => {
   const [title, setTitle] = useState("");
   const [date, setDate] = useState("");
   const [imageUrl, setImageUrl] = useState("");
@@ -14,7 +14,16 @@ const EntryForm = () => {
       return;
     }
     setError("");
-    console.log({ title, date, imageUrl, content });
+
+    const newEntry = {
+      id: crypto.randomUUID(),
+      title: title.trim(),
+      date, // Kurzschreibweise fuer date: date -> moeglich wenn key und value gleich heissen
+      imageUrl: imageUrl.trim(),
+      content: content.trim(),
+    };
+
+    onAddEntry(newEntry);
   };
 
   return (
