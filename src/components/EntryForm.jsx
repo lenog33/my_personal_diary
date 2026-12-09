@@ -10,7 +10,7 @@ const EntryForm = ({ onAddEntry, entries }) => {
   const handleSubmit = (e) => {
     e.preventDefault();
     if (!title.trim() || !date.trim() || !imageUrl.trim() || !content.trim()) {
-      setError("Bitte alle Felder ausfuellen!");
+      setError("Bitte alle Felder ausfüllen!");
       return;
     }
 
@@ -28,7 +28,7 @@ const EntryForm = ({ onAddEntry, entries }) => {
     const newEntry = {
       id: crypto.randomUUID(),
       title: title.trim(),
-      date, // Kurzschreibweise fuer date: date -> moeglich wenn key und value gleich heissen
+      date, // Kurzschreibweise für date: date -> möglich, wenn Key und Variable gleich heißen
       imageUrl: imageUrl.trim(),
       content: content.trim(),
     };

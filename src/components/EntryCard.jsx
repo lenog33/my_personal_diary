@@ -1,3 +1,5 @@
+import { formatDate } from "../utils/formatDate";
+
 const EntryCard = ({ entry, onSelect }) => {
   return (
     // <button> statt <div>: klickbar UND per Tastatur (Tab + Enter) bedienbar
@@ -12,7 +14,7 @@ const EntryCard = ({ entry, onSelect }) => {
         className="h-48 w-full object-cover"
       />
       <div className="p-4">
-        <p className="text-sm text-slate-500">{entry.date}</p>
+        <p className="text-sm text-slate-500">{formatDate(entry.date)}</p>
         <h3 className="text-lg font-semibold text-slate-800">{entry.title}</h3>
       </div>
     </button>
