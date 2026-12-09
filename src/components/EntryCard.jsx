@@ -1,6 +1,11 @@
-const EntryCard = ({ entry }) => {
+const EntryCard = ({ entry, onSelect }) => {
   return (
-    <div className="overflow-hidden rounded-xl bg-white shadow-md transition hover:shadow-lg">
+    // <button> statt <div>: klickbar UND per Tastatur (Tab + Enter) bedienbar
+    <button
+      type="button"
+      onClick={() => onSelect(entry)}
+      className="overflow-hidden rounded-xl bg-white text-left shadow-md transition hover:-translate-y-1 hover:shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
+    >
       <img
         src={entry.imageUrl}
         alt={entry.title}
@@ -10,7 +15,7 @@ const EntryCard = ({ entry }) => {
         <p className="text-sm text-slate-500">{entry.date}</p>
         <h3 className="text-lg font-semibold text-slate-800">{entry.title}</h3>
       </div>
-    </div>
+    </button>
   );
 };
 

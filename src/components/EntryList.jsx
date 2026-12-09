@@ -1,6 +1,6 @@
 import EntryCard from "./EntryCard";
 
-const EntryList = ({ entries }) => {
+const EntryList = ({ entries, onSelect }) => {
   // Leerer Zustand: Wenn es keine Einträge gibt, zeige einen Hinweis
   if (entries.length === 0) {
     return (
@@ -18,7 +18,7 @@ const EntryList = ({ entries }) => {
   return (
     <div className="grid gap-6 p-6 sm:grid-cols-2 lg:grid-cols-3">
       {sortedEntries.map((entry) => (
-        <EntryCard key={entry.id} entry={entry} />
+        <EntryCard key={entry.id} entry={entry} onSelect={onSelect} />
       ))}
     </div>
   );
